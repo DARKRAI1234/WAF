@@ -20,14 +20,14 @@ possible implementation: ~400 lines of well-commented Python.
 ## Architecture
 
 ```
-┌──────────┐          ┌─────────────────────────────────┐          ┌───────────────┐
-│          │  HTTP    │           WAF Proxy              │  HTTP    │               │
-│  Client  │ ──────▶  │  1. Extract inputs               │ ──────▶  │  Backend App  │
-│ (browser │          │  2. Normalize (decode, lowercase) │          │  (port 8081)  │
-│  / curl) │ ◀──────  │  3. Check rules                  │ ◀──────  │               │
-│          │  403/    │  4a. Block  → 403 + log           │  200/    │               │
-└──────────┘  200     │  4b. Forward → pipe response      │  etc.    └───────────────┘
-                      └─────────────────────────────────┘
+                    
+            HTTP               WAF Proxy                HTTP                   
+  Client   ──────▶    1. Extract inputs                ──────▶    Backend App  
+ (browser             2. Normalize (decode, lowercase)             (port 8081)  
+  / curl)  ◀──────   3. Check rules                   ◀──────                 
+            403/      4a. Block  → 403 + log             200/    
+             200      4b. Forward → pipe response        etc.    
+                      
                                      │
                                      ▼
                               logs/attacks_v2.jsonl
